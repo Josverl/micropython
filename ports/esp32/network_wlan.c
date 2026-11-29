@@ -586,14 +586,19 @@ static void connect_apply_wpa_enterprise_args(const wpa_enterprise_connect_args_
         }
     }
 
-    if (eap_method == WIFI_AUTH_EAP_PEAP || eap_method == WIFI_AUTH_EAP_TTLS) {
-        // additionally use identity and ca_cert
+    if (eap_method == WIFI_AUTH_EAP_PEAP || eap_method == WIFI_AUTH_EAP_TTLS
+        #if MICROPY_PY_NETWORK_WPA_ENTERPRISE_EAP_TLS_EXPERIMENTAL
+        || eap_method == WIFI_AUTH_EAP_TLS
+        #endif
+        ) {
         if (args->identity != mp_const_none) {
             p = mp_obj_str_get_data(args->identity, &len);
             esp_exceptions(esp_eap_client_set_identity(p, len));
         } else {
             mp_raise_ValueError(MP_ERROR_TEXT("missing config param identity."));
         }
+    }
+    if (eap_method == WIFI_AUTH_EAP_PEAP || eap_method == WIFI_AUTH_EAP_TTLS) {
         if (args->ca_cert != mp_const_none) {
             p = mp_obj_str_get_data(args->ca_cert, &len);
             // see comment (1) below.

@@ -368,6 +368,7 @@ EAP-TLS parameters
 
 Needed when ``eap_method=WLAN.EAP_TLS``:
 
+* identity -- outer EAP identity (string)
 * client_cert -- client certificate filename (string)
 * private_key -- private key filename (string)
 * private_key_password -- private key password (string, optional)
