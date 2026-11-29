@@ -1,0 +1,12 @@
+missing_min_sec rejected
+missing_eap_method rejected
+invalid_min_sec rejected
+invalid_eap_method rejected
+method_type rejected
+missing_username rejected
+missing_password rejected
+missing_identity rejected
+missing_ca rejected
+tls_identity rejected
+tls_certificate rejected
+tls_private_key rejected
